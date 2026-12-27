@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { parseCSV, selectRows, summarize, toCSV } from '../data.js';
+const rows=parseCSV(await readFile(new URL('../data/seattle-weather.csv',import.meta.url),'utf8'));
+test('snapshot berisi 1461 tanggal unik, termasuk tahun kabisat',()=>{assert.equal(rows.length,1461);assert.equal(new Set(rows.map(r=>r.date)).size,1461);assert.equal(selectRows(rows,'2012','all').length,366);assert.equal(rows[0].date,'2012-01-01');assert.equal(rows.at(-1).date,'2015-12-31');});
+test('total sumber dan komposisi cuaca sesuai referensi',()=>{const s=summarize(rows);assert.ok(Math.abs(s.totalRain-4426)<1e-8);assert.deepEqual(s.conditions.map(c=>c.count),[640,641,101,53,26]);assert.equal(s.conditions.reduce((n,c)=>n+c.count,0),s.days);});
+test('ringkasan dan agregasi bulanan 2015 konsisten',()=>{const s=summarize(selectRows(rows,'2015','all'));assert.equal(s.days,365);assert.ok(Math.abs(s.totalRain-1139.2)<1e-8);assert.ok(Math.abs(s.maxMean-17.427945205479467)<1e-8);assert.ok(Math.abs(s.monthly.reduce((n,m)=>n+m.rain,0)-s.totalRain)<1e-8);assert.ok(Math.abs(s.monthly.reduce((n,m)=>n+m.max*m.days,0)/365-s.maxMean)<1e-8);});
+test('filter tanpa observasi menghasilkan nilai kosong, bukan suhu nol',()=>{const s=summarize(selectRows(rows,'2015','snow'));assert.equal(s.days,0);assert.equal(s.maxMean,null);assert.ok(s.monthly.every(m=>m.max===null&&m.min===null));});
+test('ekspor mempertahankan nilai dan dapat dibaca kembali',()=>{const selected=selectRows(rows,'2012','snow');assert.deepEqual(parseCSV(toCSV(selected)),selected);});
+test('parser menolak nilai tidak valid dan tanggal duplikat',()=>{const header='date,precipitation,temp_max,temp_min,wind,weather\n';assert.throws(()=>parseCSV(header+'2015-01-01,-1,5,2,1,rain'));assert.throws(()=>parseCSV(header+'2015-01-01,1,5,2,1,rain\n2015-01-01,1,5,2,1,rain'));});

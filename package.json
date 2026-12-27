@@ -1,0 +1,1 @@
+{"name":"cuaca-dicatat-reza","version":"1.0.0","private":true,"type":"module","description":"Dashboard cuaca Seattle oleh Reza Alvonzo 2311102026","scripts":{"start":"node scripts/serve.mjs","test":"node --test tests/data.test.mjs"},"engines":{"node":">=22"}}
