@@ -9,12 +9,12 @@ Membantu pembaca membandingkan curah hujan bulanan, melihat perubahan suhu, dan 
 
 ## Link pengumpulan dan status
 
-- **Repository GitHub: belum diterbitkan.**
-- **Deployment Vercel: belum diterbitkan.**
+- **Repository GitHub:** [rezaalvonzo/Visualisasi-Data-AFF](https://github.com/rezaalvonzo/Visualisasi-Data-AFF).
+- **Deployment Vercel:** [Cuaca, Dicatat. — Dashboard Cuaca Seattle](https://visualisasi-data-aff.vercel.app/).
 - [Screenshot desktop](screenshots/dashboard-desktop.jpg).
 - [Screenshot ukuran smartphone](screenshots/dashboard-mobile.jpg).
 
-Source code, CSV lokal, konfigurasi Vercel, dan dokumentasi telah disiapkan. Penerbitan membutuhkan akses akun GitHub/Vercel pemilik. Setelah deployment, ganti status di atas dengan URL publik yang benar. Screenshot berasal dari server lokal, bukan produksi.
+Link repository GitHub dan deployment Vercel di atas disediakan oleh pemilik proyek. Screenshot yang disertakan berasal dari server lokal, bukan produksi.
 
 ## Dataset
 
@@ -78,14 +78,16 @@ Pemeriksaan browser dan ukuran layar dicatat di [UI_REVIEW.md](UI_REVIEW.md). Em
 
 ## Upload GitHub dan deploy Vercel
 
-1. Login ke akun GitHub pemilik tugas dan buat repository publik, misalnya `cuaca-dicatat-reza`.
+Repository proyek: [rezaalvonzo/Visualisasi-Data-AFF](https://github.com/rezaalvonzo/Visualisasi-Data-AFF). Dashboard: [visualisasi-data-aff.vercel.app](https://visualisasi-data-aff.vercel.app/). Panduan berikut dapat digunakan untuk memperbarui atau menyiapkan ulang deployment.
+
+1. Login ke akun GitHub pemilik tugas dan buka repository `Visualisasi-Data-AFF`.
 2. Upload **isi folder `RezaAlvonzo_2311102026`**. Sertakan dataset, vendor, screenshot, dan README. Jangan upload `public`, `.vercel`, `node_modules`, atau kredensial.
 3. Login Vercel, pilih **Add New → Project**, kemudian impor repository tersebut.
 4. Pilih Framework Preset **Other** dan root directory `./`. Jika repository berisi direktori induk tugas, root directory harus **`Joki/RezaAlvonzo_2311102026`**.
 5. Gunakan build command **`node scripts/build.mjs`**, output directory **`public`**, install command kosong. Nilai tersedia di `vercel.json`.
 6. Deploy, lalu verifikasi URL dapat diakses tanpa login pada jendela privat. Bila perlu atur akses deployment melalui akun pemilik.
 7. Uji filter, chart, tabel, dan unduhan di desktop dan smartphone fisik. Ambil ulang screenshot dari URL produksi.
-8. Tambahkan link repository dan deployment yang sebenarnya ke bagian **Link pengumpulan dan status** di atas.
+8. Jika URL berubah, perbarui bagian **Link pengumpulan dan status** di atas.
 
 Dokumentasi resmi: [GitHub — membuat repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository), [Vercel — konfigurasi proyek](https://vercel.com/docs/project-configuration).
 
