@@ -57,40 +57,6 @@ Referensi pemeriksaan: seluruh data **4.426,0 mm**, 2015 **1.139,2 mm** dan **36
 - Kontrol berlabel, tombol ikon bernama, fokus keyboard, tautan lewati konten, status pemuatan, kegagalan/retry, dan dukungan `prefers-reduced-motion`.
 - Teks hitam pada warna terang; teks putih hanya pada hitam. Space Grotesk 400/700 dimuat melalui Google Fonts, dengan fallback sistem bila offline. Data dan Chart.js tersedia lokal.
 
-## Menjalankan lokal
-
-Memerlukan Node.js 22 atau lebih baru. Dari folder proyek:
-
-```sh
-npm start
-```
-
-Buka **http://localhost:4196**. Tidak perlu `npm install` untuk menjalankan aplikasi atau tes data. Jangan membuka HTML melalui `file://` karena aplikasi memuat modul JavaScript dan CSV melalui HTTP.
-
-```sh
-npm test
-node scripts/build.mjs
-```
-
-Enam tes data memeriksa jumlah/tanggal, angka referensi, agregasi bulanan, keadaan kosong, ekspor/baca ulang, dan validasi input. Build menyalin aset aplikasi ke `public/` tanpa menyertakan tes, script, dan screenshot.
-
-Pemeriksaan browser dan ukuran layar dicatat di [UI_REVIEW.md](UI_REVIEW.md). Emulasi ukuran ponsel tidak menggantikan pengujian pada smartphone fisik; buka URL publik pada perangkat sebelum pengumpulan.
-
-## Upload GitHub dan deploy Vercel
-
-Repository proyek: [rezaalvonzo/Visualisasi-Data-AFF](https://github.com/rezaalvonzo/Visualisasi-Data-AFF). Dashboard: [visualisasi-data-aff.vercel.app](https://visualisasi-data-aff.vercel.app/). Panduan berikut dapat digunakan untuk memperbarui atau menyiapkan ulang deployment.
-
-1. Login ke akun GitHub pemilik tugas dan buka repository `Visualisasi-Data-AFF`.
-2. Upload **isi folder `RezaAlvonzo_2311102026`**. Sertakan dataset, vendor, screenshot, dan README. Jangan upload `public`, `.vercel`, `node_modules`, atau kredensial.
-3. Login Vercel, pilih **Add New → Project**, kemudian impor repository tersebut.
-4. Pilih Framework Preset **Other** dan root directory `./`. Jika repository berisi direktori induk tugas, root directory harus **`Joki/RezaAlvonzo_2311102026`**.
-5. Gunakan build command **`node scripts/build.mjs`**, output directory **`public`**, install command kosong. Nilai tersedia di `vercel.json`.
-6. Deploy, lalu verifikasi URL dapat diakses tanpa login pada jendela privat. Bila perlu atur akses deployment melalui akun pemilik.
-7. Uji filter, chart, tabel, dan unduhan di desktop dan smartphone fisik. Ambil ulang screenshot dari URL produksi.
-8. Jika URL berubah, perbarui bagian **Link pengumpulan dan status** di atas.
-
-Dokumentasi resmi: [GitHub — membuat repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository), [Vercel — konfigurasi proyek](https://vercel.com/docs/project-configuration).
-
 ## Screenshot lokal
 
 ![Dashboard desktop](screenshots/dashboard-desktop.jpg)
@@ -114,3 +80,4 @@ vercel.json          Konfigurasi Vercel
 ```
 
 Chart.js berlisensi MIT; lihat [vendor/Chart.js.LICENSE.md](vendor/Chart.js.LICENSE.md). Atribusi dataset: NOAA melalui Vega Datasets. Pelajari rumus agregasi dan kode agar dapat menjelaskan tugas secara mandiri.
+
